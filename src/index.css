@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+@theme {
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+  
+  --color-primary: #0b1f3a;
+  --color-secondary: #c9973a;
+  --color-accent: #e8b95a;
+  --color-surface: #f8faff;
+  --color-boys: #1f4fb3;
+  --color-girls: #b3195c;
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-urdu);
+    @apply bg-surface text-slate-900;
+  }
+  
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .premium-card {
+    @apply bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300;
+  }
+
+  /* Custom Scrollbar for RTL */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full hover:bg-slate-400;
+  }
+}
+
+.urdu-heading {
+  font-family: var(--font-urdu);
+  line-height: 1.8;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
